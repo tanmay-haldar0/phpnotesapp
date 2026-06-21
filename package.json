@@ -1,0 +1,14 @@
+{
+  "name": "notesapp",
+  "version": "1.0.0",
+  "description": "Notes App with React frontend and PHP/MySQL backend",
+  "scripts": {
+    "frontend": "npm run dev --prefix frontend",
+    "backend": "php -S localhost:8000 -t backend/public backend/public/index.php",
+    "backend:render": "php -S 0.0.0.0:$PORT -t backend/public backend/public/index.php",
+    "build": "npm install --prefix frontend && npm run build --prefix frontend"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

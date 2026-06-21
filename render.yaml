@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: notesapp-backend
+    env: php
+    plan: starter
+    branch: main
+    buildCommand: "echo 'No build required for PHP backend'"
+    startCommand: "php -S 0.0.0.0:$PORT -t backend/public backend/public/index.php"
+    envVars:
+      - key: DB_HOST
+        value: "<YOUR_DB_HOST>"
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: "<YOUR_DB_NAME>"
+      - key: DB_USER
+        value: "<YOUR_DB_USER>"
+      - key: DB_PASSWORD
+        value: "<YOUR_DB_PASSWORD>"
+      - key: ACCESS_TOKEN_SECRET
+        value: "<YOUR_JWT_SECRET>"
+  - type: web
+    name: notesapp-frontend
+    env: node
+    plan: starter
+    branch: main
+    buildCommand: "npm install --prefix frontend && npm run build --prefix frontend"
+    startCommand: "npm run preview --prefix frontend -- --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: VITE_API_URL
+        value: "https://<YOUR_RENDER_BACKEND_URL>"

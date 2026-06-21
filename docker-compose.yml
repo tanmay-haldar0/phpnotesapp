@@ -1,0 +1,40 @@
+version: '3.9'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: notesapp-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: notesapp
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+    ports:
+      - '3306:3306'
+    volumes:
+      - db_data:/var/lib/mysql
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: notesapp-backend
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: '3306'
+      DB_NAME: notesapp
+      DB_USER: root
+      DB_PASSWORD: root
+      ACCESS_TOKEN_SECRET: notesapp_dev_secret_key_change_me
+    ports:
+      - '8000:8000'
+    volumes:
+      - ./backend:/app
+    command: ["php", "-S", "0.0.0.0:8000", "-t", "public", "public/index.php"]
+
+volumes:
+  db_data:
